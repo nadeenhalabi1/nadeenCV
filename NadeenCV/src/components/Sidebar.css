@@ -1,0 +1,94 @@
+@keyframes sidebar-accent {
+  from {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+.sidebar {
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 2rem 1.5rem;
+  position: relative;
+  border-inline-end: 1px solid var(--border);
+}
+
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--sidebar-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar::before {
+    animation: sidebar-accent 0.4s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) 0.15s backwards;
+  }
+}
+
+@media (min-width: 900px) {
+  .sidebar {
+    width: 300px;
+    flex-shrink: 0;
+    padding: 2.25rem 1.75rem;
+  }
+}
+
+.sidebar-inner {
+  max-width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar-name {
+  font-family: 'Heebo', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--sidebar-text);
+  margin: 0 0 0.2rem;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+@media (min-width: 900px) {
+  .sidebar-name {
+    font-size: 1.625rem;
+  }
+}
+
+.sidebar-tagline {
+  font-size: 0.8125rem;
+  color: var(--sidebar-accent);
+  margin: 0 0 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.sidebar-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.contact-link {
+  font-size: 0.75rem;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.contact-link:hover {
+  opacity: 1;
+  color: var(--sidebar-accent);
+}
+
